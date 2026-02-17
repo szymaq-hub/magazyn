@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: hsl(240 10% 3.9%);
+  --color-foreground: hsl(0 0% 98%);
+  
+  --color-card: hsl(240 10% 3.9%);
+  --color-card-foreground: hsl(0 0% 98%);
+  
+  --color-popover: hsl(240 10% 3.9%);
+  --color-popover-foreground: hsl(0 0% 98%);
+  
+  --color-primary: hsl(142 70% 50%);
+  --color-primary-foreground: hsl(144 90% 5%);
+  
+  --color-secondary: hsl(240 3.7% 15.9%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  
+  --color-muted: hsl(240 3.7% 15.9%);
+  --color-muted-foreground: hsl(240 5% 64.9%);
+  
+  --color-accent: hsl(240 3.7% 15.9%);
+  --color-accent-foreground: hsl(0 0% 98%);
+  
+  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  
+  --color-border: hsl(240 3.7% 15.9%);
+  --color-input: hsl(240 3.7% 15.9%);
+  --color-ring: hsl(142 70% 50%);
+  
+  --radius: 0.5rem;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background-image: 
+      linear-gradient(to bottom, transparent, rgba(0,0,0,0.8)),
+      radial-gradient(circle at 50% 50%, rgba(20, 20, 30, 0.5) 0%, rgba(0, 0, 0, 1) 100%);
+  }
+}
+
+/* Custom Scanner Styles */
+#reader {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+#reader video {
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+/* Hide the default HTML5-QRCode buttons if we want to style them ourselves, 
+   or let them be but style the container */
+#reader__dashboard_section_csr button {
+  @apply bg-primary text-primary-foreground px-4 py-2 rounded font-medium text-sm mt-2;
+}
+
+#reader__dashboard_section_swaplink {
+  @apply text-primary underline mt-2 block text-sm;
+}
